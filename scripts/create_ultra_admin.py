@@ -20,17 +20,13 @@ import psycopg2.extras
 psycopg2.extras.register_default_jsonb()
 
 # Configuracion de la base de datos de Railway
-DB_CONFIG = {
-    "host": "yamabiko.proxy.rlwy.net",
-    "database": "railway",
-    "user": "postgres",
-    "password": "DMUblWGALdIxQlXgvLnPvNitgGcoYRyT",
-    "port": 12756
-}
+from conexion_bd import DB_CONFIG  # lee DATABASE_URL del entorno
 
 # Configuracion del admin
 ADMIN_USERNAME = "ultraadmin"
-ADMIN_PASSWORD = "admin123"  # Cambiar en produccion
+ADMIN_PASSWORD = os.environ.get("ADMIN_INICIAL_PASSWORD", "")
+if not ADMIN_PASSWORD:
+    sys.exit("Falta la variable ADMIN_INICIAL_PASSWORD")
 ADMIN_EMAIL = "admin@centrodecontrol.com"
 ADMIN_NOMBRE = "Ultra"
 ADMIN_APELLIDO = "Administrador"
@@ -256,7 +252,7 @@ def main():
         print(f"""
 CREDENCIALES DE ACCESO:
    Usuario:    {ADMIN_USERNAME}
-   Contrasena: {ADMIN_PASSWORD}
+   Contrasena: la de ADMIN_INICIAL_PASSWORD
    Email:      {ADMIN_EMAIL}
 
 DATOS DEL SISTEMA:

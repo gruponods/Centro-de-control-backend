@@ -22,7 +22,7 @@ class TestProductionSecurityValidations:
         env_patch = {
             "DATABASE_URL": "postgresql://u:p@localhost:5432/db",
             "ENVIRONMENT": "production",
-            "SECRET_KEY": "a-secure-random-key-that-is-at-least-32-chars",
+            "SECRET_KEY": "a-secure-random-key-that-is-at-least-32-chars",  # control-claves: permitido
             "ADMIN_API_KEY": "a-valid-admin-key",
             **overrides,
         }
@@ -58,7 +58,7 @@ class TestProductionSecurityValidations:
     def test_valid_production_settings_pass(self):
         """Valid production settings should not raise."""
         settings = self._make_settings(
-            SECRET_KEY="a-secure-random-key-that-is-at-least-32-chars",
+            SECRET_KEY="a-secure-random-key-that-is-at-least-32-chars",  # control-claves: permitido
             ADMIN_API_KEY="valid-admin-key",
         )
         assert settings.ENVIRONMENT == "production"

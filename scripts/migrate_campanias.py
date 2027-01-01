@@ -10,13 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import psycopg2
 from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
 
-DB_CONFIG = {
-    "host": "yamabiko.proxy.rlwy.net",
-    "database": "railway",
-    "user": "postgres",
-    "password": "DMUblWGALdIxQlXgvLnPvNitgGcoYRyT",
-    "port": 12756
-}
+from conexion_bd import DB_CONFIG  # lee DATABASE_URL del entorno
 
 MIGRATION_SQL = """
 -- Tabla principal de Campañas
