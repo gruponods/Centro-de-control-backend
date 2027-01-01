@@ -16,13 +16,7 @@ import psycopg2.extras
 
 psycopg2.extras.register_default_jsonb()
 
-DB_CONFIG = {
-    "host": "yamabiko.proxy.rlwy.net",
-    "database": "railway",
-    "user": "postgres",
-    "password": "DMUblWGALdIxQlXgvLnPvNitgGcoYRyT",
-    "port": 12756
-}
+from conexion_bd import DB_CONFIG  # lee DATABASE_URL del entorno
 
 # Todos los permisos actualizados 2026
 ALL_PERMISSIONS = [

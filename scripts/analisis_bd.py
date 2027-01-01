@@ -10,13 +10,7 @@ import psycopg2
 from contextlib import contextmanager
 
 # Configuracion de conexion
-DB_CONFIG = {
-    "host": "yamabiko.proxy.rlwy.net",
-    "port": 12756,
-    "database": "railway",
-    "user": "postgres",
-    "password": "DMUblWGALdIxQlXgvLnPvNitgGcoYRyT"
-}
+from conexion_bd import DB_CONFIG  # lee DATABASE_URL del entorno
 
 @contextmanager
 def get_connection():

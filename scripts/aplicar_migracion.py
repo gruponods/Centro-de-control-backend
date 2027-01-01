@@ -4,13 +4,7 @@
 import sys
 import psycopg2
 
-DB_CONFIG = {
-    "host": "yamabiko.proxy.rlwy.net",
-    "port": 12756,
-    "database": "railway",
-    "user": "postgres",
-    "password": "DMUblWGALdIxQlXgvLnPvNitgGcoYRyT"
-}
+from conexion_bd import DB_CONFIG  # lee DATABASE_URL del entorno
 
 SQL_COMMANDS = [
     ("Creando tabla tipificaciones", """
